@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="2.0.0-beta" use-changelog="false" max-obj-count="8"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="-20,165" last-zoom="1" scene-rect="-20,-20,1590.8,1209.52"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<table name="journal" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="0" y="0"/>
+	<column name="id_journal" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="code_journal" not-null="true">
+		<type name="varchar" length="10"/>
+	</column>
+	<column name="libelle" not-null="true">
+		<type name="varchar" length="100"/>
+	</column>
+	<constraint name="pk_journal" type="pk-constr" table="public.journal">
+		<columns names="id_journal" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="uq_code_journal" type="uq-constr" table="public.journal">
+		<columns names="id_journal" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="periode" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="380" y="0"/>
+	<column name="id_periode" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="annee" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="mois" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="date_debut" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="date_fin" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="statut_cloture" not-null="true" default-value="ouverte">
+		<type name="varchar" length="15"/>
+	</column>
+	<constraint name="pk_periode" type="pk-constr" table="public.periode">
+		<columns names="id_periode" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="uq_annee_mois" type="uq-constr" table="public.periode">
+		<columns names="annee,mois" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="compte" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="780" y="20"/>
+	<column name="id_compte" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="numero_compte" not-null="true">
+		<type name="varchar" length="20"/>
+	</column>
+	<column name="libelle_compte" not-null="true">
+		<type name="varchar" length="150"/>
+	</column>
+	<column name="type_compte" not-null="true">
+		<type name="varchar" length="20"/>
+	</column>
+	<constraint name="pk_compte" type="pk-constr" table="public.compte">
+		<columns names="id_compte" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="uq_numero_compte" type="uq-constr" table="public.compte">
+		<columns names="numero_compte" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="ecriture" layers="0" collapse-mode="2" max-obj-count="10" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="0" y="280"/>
+	<column name="id_ecriture" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="date_ecriture" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="libelle_piece" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="devise" not-null="true" default-value="HTG">
+		<type name="varchar" length="3"/>
+	</column>
+	<column name="taux_change" not-null="true" default-value="1.0000">
+		<type name="numeric" length="10" precision="4"/>
+	</column>
+	<column name="date_creation" not-null="true" default-value="CURRENT_TIMESTAMP">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="auteur_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<constraint name="pk_ecriture" type="pk-constr" table="public.ecriture">
+		<columns names="id_ecriture" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="ligne_ecriture" layers="0" collapse-mode="2" max-obj-count="8" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="480" y="320"/>
+	<column name="id_ligne" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="montant_debit" not-null="true" default-value="0.00">
+		<type name="numeric" length="15" precision="2"/>
+	</column>
+	<column name="montant_credit" not-null="true" default-value="0.00">
+		<type name="numeric" length="15" precision="2"/>
+	</column>
+	<column name="montant_devise" not-null="true" default-value="0.00">
+		<type name="numeric" length="15" precision="2"/>
+	</column>
+	<column name="sens" not-null="true">
+		<type name="varchar" length="10"/>
+	</column>
+	<constraint name="pk_ligne_ecriture" type="pk-constr" table="public.ligne_ecriture">
+		<columns names="id_ligne" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="compte_bancaire" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="900" y="340"/>
+	<column name="id_banque" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="nom_banque" not-null="true">
+		<type name="varchar" length="100"/>
+	</column>
+	<column name="numero_compte_bancaire" not-null="true">
+		<type name="varchar" length="50"/>
+	</column>
+	<column name="devise" not-null="true" default-value="HTG">
+		<type name="varchar" length="3"/>
+	</column>
+	<constraint name="pk_compte_bancaire" type="pk-constr" table="public.compte_bancaire">
+		<columns names="id_banque" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="uq_nom_compte_bancaire" type="uq-constr" table="public.compte_bancaire">
+		<columns names="numero_compte_bancaire" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="immobilisation" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="500" y="620"/>
+	<column name="id_immo" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="designation" not-null="true">
+		<type name="varchar" length="150"/>
+	</column>
+	<column name="date_acquisition" not-null="true">
+		<type name="date" length="0"/>
+	</column>
+	<column name="valeur_origine" not-null="true">
+		<type name="numeric" length="15" precision="2"/>
+	</column>
+	<column name="duree_amortissement" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<constraint name="pk_immobilisation" type="pk-constr" table="public.immobilisation">
+		<columns names="id_immo" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<relationship name="journal_has_many_ecriture" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#05c405"
+	 src-table="public.journal"
+	 dst-table="public.ecriture"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="periode_has_many_ecriture" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#4765d4"
+	 src-table="public.periode"
+	 dst-table="public.ecriture"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="ecriture_has_many_ligne_ecriture" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#0ea5cc"
+	 src-table="public.ecriture"
+	 dst-table="public.ligne_ecriture"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="compte_has_many_ligne_ecriture" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#1bc85e"
+	 src-table="public.compte"
+	 dst-table="public.ligne_ecriture"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="compte_has_many_immobilisation" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#4f2f24"
+	 src-table="public.compte"
+	 dst-table="public.immobilisation"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="compte_bancaire_has_one_compte" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#cec4b5"
+	 src-table="public.compte"
+	 dst-table="public.compte_bancaire"
+	 src-required="false" dst-required="false"/>
+
+</dbmodel>
